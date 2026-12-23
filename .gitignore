@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backups/
+exports/*
+!exports/.gitkeep
+trash/*
+!trash/.gitkeep
+.DS_Store
+Thumbs.db
