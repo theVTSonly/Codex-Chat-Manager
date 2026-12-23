@@ -441,8 +441,7 @@ def cmd_gui(args: argparse.Namespace) -> int:
     home = codex_home(args.codex_home)
     sessions = load_sessions(home)
 
-    root = tk.Tk()
-    root.wm_class("codex-chat-manager", "CodexChatManager")
+    root = tk.Tk(className="CodexChatManager")
     root.title("Codex Chat Manager")
     icon_path = os.environ.get("CODEX_CHAT_MANAGER_ICON")
     if icon_path and Path(icon_path).is_file():
