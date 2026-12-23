@@ -16,7 +16,7 @@ The command line is written for Python 3.10 or newer. The optional desktop app u
 ## Quick start
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/CodexChatManager.git
+git clone https://github.com/TheVTSonly/Codex-Chat-Manager.git
 cd CodexChatManager
 python3 codex_chat_manager.py --help
 python3 codex_chat_manager.py list
