@@ -17,7 +17,7 @@ The command line is written for Python 3.10 or newer. The optional desktop app u
 
 ```bash
 git clone https://github.com/TheVTSonly/Codex-Chat-Manager.git
-cd CodexChatManager
+cd Codex-Chat-Manager
 python3 codex_chat_manager.py --help
 python3 codex_chat_manager.py list
 python3 codex_chat_manager.py gui
