@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Codex Chat Manager
+Comment=Browse, search, export, and restore Codex CLI chat sessions
+Exec=AppRun
+Icon=codex-chat-manager
+Categories=Utility;
+Terminal=false
+StartupNotify=true

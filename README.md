@@ -29,6 +29,24 @@ On Linux, if Tkinter is missing, install the Tkinter package provided by your di
 
 This project has only been manually tested on Ubuntu Linux. macOS and Windows support has not been verified. The GitHub Actions workflow is provided as a basic cross-platform CLI check, but passing that check does not guarantee that the graphical interface or terminal launching works on every system.
 
+## Linux AppImage
+
+Version tags trigger a GitHub Actions build for a 64-bit x86 Linux AppImage and publish it as a GitHub Release asset. To publish a release after pushing the version's commits:
+
+```bash
+git tag -a v0.1.0 -m "First AppImage release"
+git push origin v0.1.0
+```
+
+The AppImage opens the graphical interface when launched without arguments. Make it executable if needed, then run it:
+
+```bash
+chmod +x CodexChatManager-x86_64.AppImage
+./CodexChatManager-x86_64.AppImage
+```
+
+The AppImage build is for x86_64 Linux. The Codex CLI must still be installed separately to resume sessions. App exports, backups, and trash are stored under `${XDG_DATA_HOME:-~/.local/share}/codex-chat-manager/` when running the AppImage.
+
 ## Commands
 
 ```text

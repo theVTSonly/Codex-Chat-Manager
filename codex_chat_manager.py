@@ -21,10 +21,11 @@ from typing import Iterable
 
 
 APP_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("CODEX_CHAT_MANAGER_DATA_DIR", APP_DIR)).expanduser()
 DEFAULT_CODEX_HOME = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
-BACKUP_DIR = APP_DIR / "backups"
-EXPORT_DIR = APP_DIR / "exports"
-TRASH_DIR = APP_DIR / "trash"
+BACKUP_DIR = DATA_DIR / "backups"
+EXPORT_DIR = DATA_DIR / "exports"
+TRASH_DIR = DATA_DIR / "trash"
 
 
 @dataclass

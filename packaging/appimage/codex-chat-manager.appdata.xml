@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.thevtsonly.CodexChatManager.desktop</id>
+  <name>Codex Chat Manager</name>
+  <summary>Browse and manage local Codex CLI conversations</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer_name>TheVTSonly</developer_name>
+  <description>
+    <p>Browse, search, export, back up, import, and restore local Codex CLI chat sessions.</p>
+  </description>
+  <launchable type="desktop-id">io.github.thevtsonly.CodexChatManager.desktop</launchable>
+  <url type="homepage">https://github.com/TheVTSonly/Codex-Chat-Manager</url>
+</component>

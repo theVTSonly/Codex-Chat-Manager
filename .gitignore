@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 venv/
 backups/
+build/
+dist/
 exports/*
 !exports/.gitkeep
 trash/*
