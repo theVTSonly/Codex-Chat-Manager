@@ -442,7 +442,16 @@ def cmd_gui(args: argparse.Namespace) -> int:
     sessions = load_sessions(home)
 
     root = tk.Tk()
+    root.wm_class("codex-chat-manager", "CodexChatManager")
     root.title("Codex Chat Manager")
+    icon_path = os.environ.get("CODEX_CHAT_MANAGER_ICON")
+    if icon_path and Path(icon_path).is_file():
+        try:
+            app_icon = tk.PhotoImage(file=icon_path)
+            root.iconphoto(True, app_icon)
+            root._app_icon = app_icon
+        except tk.TclError:
+            pass
     root.geometry("1240x780")
     root.minsize(800, 520)
 

@@ -7,3 +7,4 @@ Icon=codex-chat-manager
 Categories=Utility;
 Terminal=false
 StartupNotify=true
+StartupWMClass=CodexChatManager
