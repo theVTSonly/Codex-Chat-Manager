@@ -82,7 +82,7 @@ Session files can contain private conversation content, paths, and code. Keep ex
 
 ## Contributing
 
-Issues and pull requests are welcome. Updates may be made from time to time, but ongoing maintenance is not guaranteed. Pull requests are considered as time allows; submitting one does not guarantee review, acceptance, or merge. Keep changes compatible with Python 3.10+, avoid unnecessary runtime dependencies, and do not commit personal session files, exports, backups, or local configuration.
+Issues and pull requests are welcome. Updates may be made from time to time, but ongoing maintenance is not guaranteed. Pull requests are considered as time allows; submitting one does not guarantee review, acceptance, or merge. Keep changes compatible with Python 3.10+, avoid unnecessary runtime dependencies, and do not commit personal session files, exports, backups, or local configuration. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## License
 
