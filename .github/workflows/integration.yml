@@ -11,10 +11,6 @@ jobs:
   integration:
     runs-on: [self-hosted, linux]
     timeout-minutes: 10
-    env:
-      HOME: ${{ runner.temp }}/codex-chat-manager-integration-home
-      CODEX_HOME: ${{ runner.temp }}/codex-chat-manager-integration-home/.codex
-      CODEX_CHAT_MANAGER_DATA_DIR: ${{ runner.temp }}/codex-chat-manager-integration-home/.local/share/codex-chat-manager
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,10 +19,18 @@ jobs:
         with:
           python-version: '3.12'
       - name: Create isolated environment
+        env:
+          HOME: ${{ runner.temp }}/codex-chat-manager-integration-home
+          CODEX_HOME: ${{ runner.temp }}/codex-chat-manager-integration-home/.codex
+          CODEX_CHAT_MANAGER_DATA_DIR: ${{ runner.temp }}/codex-chat-manager-integration-home/.local/share/codex-chat-manager
         run: |
           python -m venv "$RUNNER_TEMP/codex-chat-manager-integration-venv"
-          mkdir -p "$RUNNER_TEMP/codex-chat-manager-integration-home/.codex"
+          mkdir -p "$CODEX_HOME"
       - name: Run integration tests
+        env:
+          HOME: ${{ runner.temp }}/codex-chat-manager-integration-home
+          CODEX_HOME: ${{ runner.temp }}/codex-chat-manager-integration-home/.codex
+          CODEX_CHAT_MANAGER_DATA_DIR: ${{ runner.temp }}/codex-chat-manager-integration-home/.local/share/codex-chat-manager
         run: |
           "$RUNNER_TEMP/codex-chat-manager-integration-venv/bin/python" \
             -m unittest discover -s tests -p 'test_integration.py' -v
