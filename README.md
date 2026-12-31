@@ -27,7 +27,7 @@ On Linux, if Tkinter is missing, install the Tkinter package provided by your di
 
 ## Compatibility and testing
 
-This project has only been manually tested on Ubuntu Linux. macOS and Windows support has not been verified. GitHub Actions runs cross-platform CLI smoke checks. A separate integration workflow runs on a self-hosted Linux runner for pull requests or manual dispatch; it uses synthetic session files, an isolated temporary home, and a fake Codex executable. The integration tests use only Python's standard library and do not test the graphical interface. Since pull request code runs on that machine, use a dedicated runner with no personal files or credentials.
+This project has only been manually tested on Ubuntu Linux. macOS and Windows support has not been verified. GitHub Actions runs cross-platform CLI smoke checks. A separate integration workflow runs on a self-hosted Linux runner for pushes, pull requests, or manual dispatch; it uses synthetic session files, an isolated temporary home, and a fake Codex executable. The integration tests use only Python's standard library and do not test the graphical interface. Since repository code runs on that machine, use a dedicated runner with no personal files or credentials.
 
 ## Desktop releases
 

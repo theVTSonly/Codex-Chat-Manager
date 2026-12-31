@@ -4,24 +4,12 @@ on:
   push:
     tags:
       - 'v*'
-  workflow_dispatch:
-    inputs:
-      release_tag:
-        description: Existing version tag to publish
-        required: true
-        type: string
-      build_run_id:
-        description: Actions run ID containing the release artifacts
-        required: true
-        type: string
 
 permissions:
   contents: write
-  actions: read
 
 jobs:
   build:
-    if: github.event_name == 'push'
     name: Build ${{ matrix.label }}
     strategy:
       fail-fast: false
@@ -73,7 +61,6 @@ jobs:
           retention-days: 7
 
   publish:
-    if: github.event_name == 'push'
     name: Publish GitHub release
     needs: build
     runs-on: ubuntu-latest
@@ -88,24 +75,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
-
-  publish-existing:
-    if: github.event_name == 'workflow_dispatch'
-    name: Publish existing build artifacts
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.release_tag }}
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: release-*
-          run-id: ${{ inputs.build_run_id }}
-          github-token: ${{ github.token }}
-          path: dist
-          merge-multiple: true
-      - name: Publish GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
-        run: gh release create "$RELEASE_TAG" dist/* --title "$RELEASE_TAG" --generate-notes
