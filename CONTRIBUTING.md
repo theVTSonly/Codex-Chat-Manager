@@ -4,8 +4,8 @@ Thanks for your interest in the project! Contributions are very open: the goal i
 
 ## The only two rules
 
-1. **Stay true to the core idea of the project.** Changes (bug fixes, improvements, new features) should stay aligned with the purpose of Codex-Chat-Manager. If you want to try a major overhaul or take things in a different direction, open an issue first to discuss it.
-2. **Keep cross-platform compatibility.** The project needs to keep working across **Linux, macOS, and Windows** (file paths, encoding, shell commands, dependencies) and across the supported Python versions (`3.10` to `3.13`).
+1. **Improve the project without breaking existing behavior.** Changes should make the project better and stay aligned with its core purpose. If you want to try a major overhaul or take things in a different direction, open an issue first to discuss it.
+2. **Keep cross-platform compatibility.** The project needs to keep working across **Linux, macOS, and Windows** (file paths, encoding, shell commands, dependencies). The command line is written for Python `3.10` or newer.
 
 ## Everything else is up to you
 
@@ -18,4 +18,4 @@ Thanks for your interest in the project! Contributions are very open: the goal i
 2. Make your changes and verify that everything passes locally.
 3. Open a Pull Request briefly explaining what you changed and why.
 4. Make sure CI passes across the different operating systems.
-5. The vast majority of the request will be accepted.
+5. Requests that improve the project, preserve existing behavior, and stay aligned with its core purpose will be accepted.

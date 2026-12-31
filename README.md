@@ -27,25 +27,26 @@ On Linux, if Tkinter is missing, install the Tkinter package provided by your di
 
 ## Compatibility and testing
 
-This project has only been manually tested on Ubuntu Linux. macOS and Windows support has not been verified. The GitHub Actions workflow is provided as a basic cross-platform CLI check, but passing that check does not guarantee that the graphical interface or terminal launching works on every system.
+This project has only been manually tested on Ubuntu Linux. macOS and Windows support has not been verified. GitHub Actions runs cross-platform CLI smoke checks. A separate integration workflow runs on a self-hosted Linux runner for pull requests or manual dispatch; it uses synthetic session files, an isolated temporary home, and a fake Codex executable. The integration tests use only Python's standard library and do not test the graphical interface. Since pull request code runs on that machine, use a dedicated runner with no personal files or credentials.
 
-## Linux AppImage
+## Desktop releases
 
-Version tags trigger a GitHub Actions build for a 64-bit x86 Linux AppImage and publish it as a GitHub Release asset. To publish a release after pushing the version's commits:
+Pushing a version tag triggers GitHub Actions to build and publish these assets:
 
-```bash
-git tag -a v0.1.0 -m "First AppImage release"
-git push origin v0.1.0
-```
+- Linux x86_64 AppImage.
+- macOS app bundles for Apple Silicon and Intel, packaged as ZIP files.
+- Windows x86_64 executable.
 
-The AppImage opens the graphical interface when launched without arguments. Make it executable if needed, then run it:
+On Linux, the AppImage opens the graphical interface when launched without arguments. Make it executable if needed, then run it:
 
 ```bash
 chmod +x CodexChatManager-x86_64.AppImage
 ./CodexChatManager-x86_64.AppImage
 ```
 
-The AppImage build is for x86_64 Linux. The Codex CLI must still be installed separately to resume sessions. App exports, backups, and trash are stored under `${XDG_DATA_HOME:-~/.local/share}/codex-chat-manager/` when running the AppImage.
+On macOS, download the ZIP for Apple Silicon or Intel, extract it, then open `CodexChatManager.app`. On Windows, download and run `CodexChatManager.exe`.
+
+The Codex CLI must still be installed separately to resume sessions. App exports, backups, and trash are stored under `${XDG_DATA_HOME:-~/.local/share}/codex-chat-manager/` when running the Linux AppImage. The macOS and Windows builds are currently unsigned, so those operating systems may show a security confirmation before first launch.
 
 ## Commands
 
@@ -82,7 +83,7 @@ Session files can contain private conversation content, paths, and code. Keep ex
 
 ## Contributing
 
-Issues and pull requests are welcome. Updates may be made from time to time, but ongoing maintenance is not guaranteed. Pull requests are considered as time allows; submitting one does not guarantee review, acceptance, or merge. Keep changes compatible with Python 3.10+, avoid unnecessary runtime dependencies, and do not commit personal session files, exports, backups, or local configuration. See [CONTRIBUTING](CONTRIBUTING.md) for details.
+Issues and pull requests are welcome. Updates may be made from time to time, but ongoing maintenance is not guaranteed. Pull requests that improve the project, preserve existing behavior, and stay aligned with its core purpose will be accepted. Keep changes compatible with Python 3.10+, avoid unnecessary runtime dependencies, and do not commit personal session files, exports, backups, or local configuration. See [CONTRIBUTING](CONTRIBUTING.md) for details.
 
 ## License
 

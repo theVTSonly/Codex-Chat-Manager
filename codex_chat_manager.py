@@ -255,6 +255,18 @@ def safe_name(session: Session, suffix: str) -> str:
     return f"{date_part}_{short_id(session.session_id)}{suffix}"
 
 
+def collision_safe_path(path: Path) -> Path:
+    if not path.exists() and not path.is_symlink():
+        return path
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    candidate = path.with_name(f"{path.stem}-{stamp}{path.suffix}")
+    sequence = 2
+    while candidate.exists() or candidate.is_symlink():
+        candidate = path.with_name(f"{path.stem}-{stamp}-{sequence}{path.suffix}")
+        sequence += 1
+    return candidate
+
+
 def cmd_export(args: argparse.Namespace) -> int:
     session = find_session(load_sessions(codex_home(args.codex_home)), args.session)
     out_dir = Path(args.output).expanduser() if args.output else EXPORT_DIR
@@ -296,9 +308,7 @@ def trash_session(session: Session, home: Path) -> Path:
     rel = session.path.relative_to(home)
     target = TRASH_DIR / rel
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-        target = target.with_name(f"{target.stem}-{stamp}{target.suffix}")
+    target = collision_safe_path(target)
     shutil.move(str(session.path), str(target))
     return target
 
@@ -381,8 +391,7 @@ def import_session_file(source: Path, home: Path) -> Path:
     sessions_dir = home / "sessions" / "imported"
     sessions_dir.mkdir(parents=True, exist_ok=True)
     target = sessions_dir / source.name
-    if target.exists():
-        target = sessions_dir / f"{source.stem}-{dt.datetime.now().strftime('%Y%m%d-%H%M%S')}{source.suffix}"
+    target = collision_safe_path(target)
     shutil.copy2(source, target)
     return target
 

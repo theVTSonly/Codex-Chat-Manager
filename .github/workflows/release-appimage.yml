@@ -1,4 +1,4 @@
-name: Build and publish Linux AppImage
+name: Build and publish desktop releases
 
 on:
   push:
@@ -9,8 +9,29 @@ permissions:
   contents: write
 
 jobs:
-  appimage:
-    runs-on: ubuntu-22.04
+  build:
+    name: Build ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            platform: linux
+            label: Linux AppImage x86_64
+            asset: dist/CodexChatManager-x86_64.AppImage
+          - runner: macos-latest
+            platform: macos
+            label: macOS Apple Silicon
+            asset: dist/CodexChatManager-macos-arm64.zip
+          - runner: macos-26-intel
+            platform: macos
+            label: macOS Intel
+            asset: dist/CodexChatManager-macos-x86_64.zip
+          - runner: windows-latest
+            platform: windows
+            label: Windows x86_64
+            asset: dist/CodexChatManager.exe
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -18,13 +39,38 @@ jobs:
           python-version: '3.12'
       - name: Install build tools
         run: python -m pip install pyinstaller
-      - name: Build AppImage
+      - name: Build Linux AppImage
+        if: matrix.platform == 'linux'
         run: packaging/appimage/build.sh
-      - name: Check AppImage artifact
-        run: test -x dist/CodexChatManager-x86_64.AppImage
-      - name: Check bundled CLI
-        run: dist/CodexChatManager-x86_64.AppImage --appimage-extract-and-run --help
-      - name: Publish GitHub release
+      - name: Build macOS or Windows app
+        if: matrix.platform != 'linux'
+        run: python packaging/desktop_build.py
+      - name: Check release asset
+        shell: bash
+        run: test -f "${{ matrix.asset }}"
+      - name: Check Linux AppImage
+        if: matrix.platform == 'linux'
+        run: |
+          test -x "${{ matrix.asset }}"
+          "${{ matrix.asset }}" --appimage-extract-and-run --help
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.platform }}-${{ strategy.job-index }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+      - name: Publish release with all platform assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/CodexChatManager-x86_64.AppImage --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
